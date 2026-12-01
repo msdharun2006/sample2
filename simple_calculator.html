@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+    <style>
+        body {
+            text-align: center;
+            margin-top: 100px;
+            font-family: Arial, sans-serif;
+        }
+        input {
+            width: 220px;
+            height: 35px;
+            font-size: 20px;
+            text-align: right;
+        }
+        button {
+            width: 50px;
+            height: 40px;
+            margin: 5px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h2>Simple Calculator</h2>
+
+    <input type="text" id="result" readonly>
+    <br><br>
+
+    <button onclick="clearResult()">C</button>
+    <button onclick="add('7')">7</button>
+    <button onclick="add('8')">8</button>
+    <button onclick="add('9')">9</button>
+    <button onclick="add('+')">+</button>
+    <br>
+
+    <button onclick="add('4')">4</button>
+    <button onclick="add('5')">5</button>
+    <button onclick="add('6')">6</button>
+    <button onclick="add('-')">-</button>
+    <br>
+
+    <button onclick="add('1')">1</button>
+    <button onclick="add('2')">2</button>
+    <button onclick="add('3')">3</button>
+    <button onclick="add('*')">*</button>
+    <br>
+
+    <button onclick="add('0')">0</button>
+    <button onclick="add('/')">/</button>
+    <button onclick="calculate()">=</button>
+
+    <script>
+        function add(value) {
+            document.getElementById("result").value += value;
+        }
+
+        function clearResult() {
+            document.getElementById("result").value = "";
+        }
+
+        function calculate() {
+            const display = document.getElementById("result");
+            try {
+                if (!/^[0-9+*/.\- ]+$/.test(display.value)) {
+                    throw new Error("Invalid input");
+                }
+                const answer = Function('"use strict"; return (' + display.value + ')')();
+                display.value = Number.isFinite(answer) ? answer : "Error";
+            } catch {
+                display.value = "Error";
+            }
+        }
+    </script>
+</body>
+</html>
